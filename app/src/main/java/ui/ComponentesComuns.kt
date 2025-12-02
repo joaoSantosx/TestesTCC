@@ -19,6 +19,7 @@ fun CaixaNivelRisco(nivelRisco: NivelRisco) {
         NivelRisco.ALTO -> "Alto risco" to Color(0xFFF44336)
     }
 
+
     Box(
         modifier = Modifier
             .padding(top = 4.dp)

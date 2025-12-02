@@ -77,6 +77,7 @@ fun TelaMonitoramento(
                 style = MaterialTheme.typography.bodyMedium
             )
 
+            
             OutlinedTextField(
                 value = mensagem,
                 onValueChange = { mensagem = it },

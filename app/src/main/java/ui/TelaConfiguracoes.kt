@@ -57,6 +57,7 @@ fun TelaConfiguracoes(
                 )
             }
 
+
             Text(
                 text = "Essas opções são ilustrativas para o protótipo, mostrando as preocupações com privacidade e controle.",
                 style = MaterialTheme.typography.bodySmall

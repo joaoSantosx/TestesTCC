@@ -11,6 +11,7 @@ data class Alerta(
     val dataHora: String,
     val descricaoRisco: String,
     val orientacoes: String
+
 )
 
 val alertasExemplo = listOf(

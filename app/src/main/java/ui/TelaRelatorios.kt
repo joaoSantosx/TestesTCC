@@ -47,6 +47,7 @@ fun TelaRelatorios(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            
             Text(
                 text = "No protótipo, os dados são simulados. " +
                         "Na versão futura, os relatórios serão gerados a partir das mensagens classificadas pela IA.",

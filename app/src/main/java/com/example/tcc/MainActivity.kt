@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.tcc.navigation.NavegacaoAplicativo
 import com.example.tcc.ui.theme.TCCTheme
 
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

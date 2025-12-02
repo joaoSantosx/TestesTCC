@@ -228,6 +228,7 @@ private fun ColunaResumo(titulo: String, valor: String) {
     }
 }
 
+
 @Composable
 fun ItemAparelhoSupervisionado(
     nomeAparelho: String,

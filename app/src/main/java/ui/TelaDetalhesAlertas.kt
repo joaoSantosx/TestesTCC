@@ -72,6 +72,7 @@ fun TelaDetalhesAlerta(
                 style = MaterialTheme.typography.bodyMedium
             )
 
+
             Text(
                 text = "Orientações ao responsável:",
                 style = MaterialTheme.typography.titleSmall

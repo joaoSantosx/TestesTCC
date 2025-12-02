@@ -69,7 +69,6 @@ fun TelaAlertas(
                             text = alerta.dataHora,
                             style = MaterialTheme.typography.bodySmall
                         )
-                        // componente compartilhado, definido em ComponentesComuns.kt
                         CaixaNivelRisco(alerta.nivel)
                     }
                 }

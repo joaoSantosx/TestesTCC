@@ -12,6 +12,10 @@ import com.example.tcc.ui.TelaAlertas
 import com.example.tcc.ui.TelaDetalhesAlerta
 import com.example.tcc.ui.TelaRelatorios
 import com.example.tcc.ui.TelaMonitoramento
+import com.example.tcc.ui.TelaCadastroFilho
+import com.example.tcc.ui.TelaCadastroResponsavel
+
+
 import com.example.tcc.ui.TelaConfiguracoes
 
 // -----------------------------
@@ -19,6 +23,9 @@ import com.example.tcc.ui.TelaConfiguracoes
 // -----------------------------
 sealed class Tela(val rota: String) {
     data object Login : Tela("tela_login")
+    data object CadastroFilho : Tela("tela_cadastro_filho")
+    data object CadastroResponsavel : Tela("tela_cadastro_responsavel")
+
     data object Principal : Tela("tela_principal")
     data object Alertas : Tela("tela_alertas")
     data object DetalhesAlerta : Tela("tela_detalhes_alerta/{idAlerta}") {
@@ -27,6 +34,8 @@ sealed class Tela(val rota: String) {
     data object Relatorios : Tela("tela_relatorios")
     data object Monitoramento : Tela("tela_monitoramento")
     data object Configuracoes : Tela("tela_configuracoes")
+
+
 }
 
 // -----------------------------
@@ -40,6 +49,19 @@ fun NavegacaoAplicativo(
         navController = controladorNavegacao,
         startDestination = Tela.Login.rota
     ) {
+        composable(route = Tela.CadastroResponsavel.rota) {
+            TelaCadastroResponsavel(
+                aoVoltar = { controladorNavegacao.popBackStack() }
+            )
+        }
+
+        // Tela de Cadastro
+        composable(route = Tela.CadastroFilho.rota) {
+            TelaCadastroFilho(
+                aoVoltar = { controladorNavegacao.popBackStack() }
+            )
+        }
+
         // Tela de Login
         composable(route = Tela.Login.rota) {
             TelaLogin(
@@ -47,7 +69,9 @@ fun NavegacaoAplicativo(
                     controladorNavegacao.navigate(Tela.Principal.rota) {
                         popUpTo(Tela.Login.rota) { inclusive = true }
                     }
-                }
+                },
+                aoIrParaCadastro = {
+                    controladorNavegacao.navigate(Tela.CadastroResponsavel.rota) }
             )
         }
 
@@ -58,6 +82,8 @@ fun NavegacaoAplicativo(
                 irParaRelatorios = { controladorNavegacao.navigate(Tela.Relatorios.rota) },
                 irParaMonitoramento = { controladorNavegacao.navigate(Tela.Monitoramento.rota) },
                 irParaConfiguracoes = { controladorNavegacao.navigate(Tela.Configuracoes.rota) },
+                irParaCadastroFilho = { controladorNavegacao.navigate(Tela.CadastroFilho.rota) },
+
                 aoSair = {
                     // Se quiser voltar para o login ao sair:
                     controladorNavegacao.navigate(Tela.Login.rota) {

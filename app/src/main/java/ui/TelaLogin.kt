@@ -11,7 +11,8 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun TelaLogin(
-    aoLogar: () -> Unit
+    aoLogar: () -> Unit,
+    aoIrParaCadastro: () -> Unit
 ) {
     var email by remember { mutableStateOf("") }
     var senha by remember { mutableStateOf("") }
@@ -60,7 +61,19 @@ fun TelaLogin(
                     .padding(top = 8.dp)
             ) {
                 Text("Entrar")
+
+                TextButton(
+                    onClick = aoIrParaCadastro
+                ) {
+                    Text("Criar conta")
+
+
+
             }
+
+
+            }
+
         }
     }
 }

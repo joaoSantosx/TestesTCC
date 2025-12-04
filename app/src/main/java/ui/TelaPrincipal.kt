@@ -25,6 +25,7 @@ fun TelaPrincipal(
     irParaRelatorios: () -> Unit,
     irParaMonitoramento: () -> Unit,
     irParaConfiguracoes: () -> Unit,
+    irParaCadastroFilho: () -> Unit, // <-- NOVO
     nomeResponsavel: String = "Responsável",
     aoSair: () -> Unit = {}
 ) {
@@ -133,7 +134,8 @@ fun TelaPrincipal(
                         colors = CardDefaults.cardColors(containerColor = Color(0xFF1976D2)),
                         shape = RoundedCornerShape(12.dp),
                         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-                        onClick = { irParaConfiguracoes() } // ou outra ação depois
+                        onClick = { irParaCadastroFilho() }
+// ou outra ação depois
                     ) {
                         Column(
                             modifier = Modifier
